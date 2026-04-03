@@ -1,42 +1,202 @@
-#root {
-  max-width: 1280px;
+:root {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --border-color: #333333;
+  --text-muted: #aaaaaa;
+  --primary: #4361ee;
+  --success: #2ec4b6;
+  --danger: #e63946;
+  --warning: #ff9f1c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.container {
+  max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 16px;
+}
+
+header {
   text-align: center;
+  margin-bottom: 24px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (min-width: 600px) {
+  .dashboard {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .card {
-  padding: 2em;
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
+  text-align: center;
 }
 
-.read-the-docs {
-  color: #888;
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.card.pending p { color: var(--warning); }
+.card.current-month p { color: var(--success); }
+.card.last-month p { color: var(--primary); }
+
+/* Forms & Inputs */
+.form-section, .list-section {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  margin-bottom: 24px;
+}
+
+.form-section h2, .list-section h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.input-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+input[type="datetime-local"], 
+input[type="date"], 
+input[type="number"] {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+  background-color: #2d2d2d;
+  color: var(--text-color);
+  color-scheme: dark; 
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btn-primary, .btn-success, .btn-danger {
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  color: white;
+  transition: opacity 0.2s;
+}
+
+.btn-primary { background-color: var(--primary); }
+.btn-success { background-color: var(--success); }
+.btn-danger { background-color: var(--danger); }
+
+.btn-primary:active, .btn-success:active, .btn-danger:active {
+  opacity: 0.8;
+}
+
+/* List & Filters */
+.filter-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 600px) {
+  .filter-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-card {
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--warning);
+  background-color: #252525;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-card.paid {
+  border-left-color: var(--success);
+}
+
+.session-info strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.received-info {
+  color: var(--success);
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.session-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
 }
